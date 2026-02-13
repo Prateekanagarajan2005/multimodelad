@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralGen AI - Data Agent UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .query-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .query-form textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95em;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .query-form button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+        
+        .query-form button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .query-form button:active {
+            transform: translateY(0);
+        }
+        
+        .query-form button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .sample-queries {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .sample-queries label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .sample-queries button {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.2s;
+            text-align: left;
+        }
+        
+        .sample-queries button:hover {
+            background: #e0e0e0;
+        }
+        
+        .thought-process {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 0;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .step-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .step-item:last-child {
+            border-bottom: none;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .step-item.action {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .step-item.result {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .step-item.error {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        
+        .step-item.tool_result {
+            background: #fff3e0;
+            border-left: 4px solid #FF9800;
+        }
+        
+        .step-item.finish {
+            background: #f3e5f5;
+            border-left: 4px solid #9C27B0;
+        }
+        
+        .step-item.fallback {
+            background: #eceff1;
+            border-left: 4px solid #78909C;
+        }
+        
+        .step-message {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        
+        .step-detail {
+            font-size: 0.85em;
+            color: #666;
+            word-break: break-word;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+        
+        .final-answer {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        
+        .final-answer h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .answer-text {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #333;
+            min-height: 50px;
+        }
+        
+        .dataset-info {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        
+        .dataset-info h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .info-text {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            color: #333;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .loader {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: blink 1.4s infinite;
+        }
+        
+        .loader:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .loader:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes blink {
+            0%, 60%, 100% {
+                opacity: 0.3;
+            }
+            30% {
+                opacity: 1;
+            }
+        }
+        
+        .status {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .status.loading {
+            color: #2196F3;
+        }
+        
+        .status.success {
+            color: #4CAF50;
+        }
+        
+        .status.error {
+            color: #f44336;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 ViralGen AI Agent</h1>
+            <p>Real-time Data Analysis with Transparent Thought Process</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="panel">
+                <h2>Ask a Question</h2>
+                <div class="query-form">
+                    <textarea id="question" placeholder="Ask a question about the dataset..."></textarea>
+                    <button id="submitBtn" onclick="submitQuery()">Send Query</button>
+                    
+                    <div class="sample-queries">
+                        <label>📋 Sample Queries:</label>
+                        <button onclick="setQuery('How many rows are in the dataset?')">How many rows?</button>
+                        <button onclick="setQuery('What is the mean Revenue?')">Mean Revenue</button>
+                        <button onclick="setQuery('What columns are in the dataset?')">List columns</button>
+                        <button onclick="setQuery('What is the total Units sold?')">Total Units</button>
+                    </div>
+                    
+                    <div class="status" id="status"></div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>💭 Thought Process</h2>
+                <div class="thought-process" id="thoughtProcess"></div>
+            </div>
+        </div>
+        
+        <div class="final-answer">
+            <h2>✅ Answer</h2>
+            <div class="answer-text" id="answer">Waiting for query...</div>
+        </div>
+        
+        <div class="dataset-info">
+            <h2>📊 Dataset Info</h2>
+            <button onclick="loadDatasetInfo()" style="margin-bottom: 10px;">Load Dataset Info</button>
+            <div class="info-text" id="datasetInfo">Click "Load Dataset Info" to see details...</div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://127.0.0.1:8000';
+        
+        function setQuery(text) {
+            document.getElementById('question').value = text;
+        }
+        
+        function submitQuery() {
+            const question = document.getElementById('question').value.trim();
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            
+            const status = document.getElementById('status');
+            status.textContent = '';
+            status.className = 'status loading';
+            status.innerHTML = 'Querying agent <span class="loader"></span><span class="loader"></span><span class="loader"></span>';
+            
+            const thoughtProcess = document.getElementById('thoughtProcess');
+            thoughtProcess.innerHTML = '';
+            
+            const answer = document.getElementById('answer');
+            answer.innerHTML = 'Processing...';
+            
+            // Connect to SSE stream
+            const eventSource = new EventSource(`${API_URL}/agent/query-stream?question=${encodeURIComponent(question)}`);
+            
+            let stepCount = 0;
+            
+            eventSource.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    stepCount++;
+                    
+                    if (data.type === 'result') {
+                        // Final answer
+                        answer.innerHTML = `<strong>Final Answer:</strong><br>${escapeHtml(data.answer)}`;
+                        status.textContent = `✓ Completed in ${data.total_steps} steps`;
+                        status.className = 'status success';
+                        eventSource.close();
+                        submitBtn.disabled = false;
+                    } else {
+                        // Intermediate step
+                        const stepDiv = document.createElement('div');
+                        stepDiv.className = `step-item ${data.type}`;
+                        
+                        let content = `<div class="step-message">${escapeHtml(data.message)}</div>`;
+                        
+                        if (data.tool_input) {
+                            content += `<div class="step-detail">Tool Input: ${escapeHtml(JSON.stringify(data.tool_input))}</div>`;
+                        }
+                        
+                        if (data.output) {
+                            content += `<div class="step-detail">Result: ${escapeHtml(data.output)}</div>`;
+                        }
+                        
+                        if (data.error) {
+                            content += `<div class="step-detail">Error: ${escapeHtml(data.error)}</div>`;
+                        }
+                        
+                        stepDiv.innerHTML = content;
+                        thoughtProcess.appendChild(stepDiv);
+                        
+                        // Auto-scroll to latest step
+                        thoughtProcess.scrollTop = thoughtProcess.scrollHeight;
+                    }
+                } catch (e) {
+                    console.error('Error parsing SSE data:', e);
+                }
+            };
+            
+            eventSource.onerror = (error) => {
+                status.textContent = '✗ Error occurred';
+                status.className = 'status error';
+                answer.innerHTML = 'Error connecting to agent. Please check the server.';
+                eventSource.close();
+                submitBtn.disabled = false;
+            };
+        }
+        
+        function loadDatasetInfo() {
+            const datasetInfo = document.getElementById('datasetInfo');
+            datasetInfo.textContent = 'Loading...';
+            
+            fetch(`${API_URL}/agent/info`)
+                .then(response => response.json())
+                .then(data => {
+                    datasetInfo.textContent = data.info || 'No info available';
+                })
+                .catch(error => {
+                    datasetInfo.textContent = `Error: ${error.message}`;
+                });
+        }
+        
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+        
+        // Load dataset info on page load
+        window.addEventListener('load', () => {
+            loadDatasetInfo();
+        });
+    </script>
+</body>
+</html>

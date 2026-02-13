@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+celery[redis]
+redis
+pymongo
+python-dotenv
+openai
+requests
+Pillow
+langchain
+langchain-openai
+pandas
+numpy

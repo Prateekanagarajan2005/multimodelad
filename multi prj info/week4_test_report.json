@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "total": 16,
+    "passed": 15,
+    "failed": 1,
+    "success_rate": "93.8%"
+  },
+  "results": [
+    {
+      "test": "agent_basic_queries",
+      "query": "How many rows are in the dataset?",
+      "status": "PASS"
+    },
+    {
+      "test": "agent_basic_queries",
+      "query": "What columns are in the dataset?",
+      "status": "PASS"
+    },
+    {
+      "test": "agent_basic_queries",
+      "query": "What is the mean Revenue?",
+      "status": "PASS"
+    },
+    {
+      "test": "agent_streaming_steps",
+      "status": "PASS",
+      "total_steps": 1
+    },
+    {
+      "test": "agent_vs_manual_pandas",
+      "query": "How many rows?",
+      "manual": 20,
+      "agent": "The dataset has 20 rows.",
+      "match": true,
+      "status": "PASS"
+    },
+    {
+      "test": "agent_vs_manual_pandas",
+      "query": "Mean Revenue",
+      "manual": 13095.0,
+      "agent": "The mean value of 'Revenue' is 13095.00.",
+      "match": true,
+      "status": "PASS"
+    },
+    {
+      "test": "agent_vs_manual_pandas",
+      "query": "Total Units",
+      "manual": "6945",
+      "agent": "The sum of 'Units' is 6945.",
+      "match": true,
+      "status": "PASS"
+    },
+    {
+      "test": "agent_vs_manual_pandas",
+      "query": "Max Revenue",
+      "manual": "25000",
+      "agent": "The maximum value of 'Revenue' is 25000.",
+      "match": true,
+      "status": "PASS"
+    },
+    {
+      "test": "agent_vs_manual_pandas",
+      "query": "Min Revenue",
+      "manual": "3000",
+      "agent": "The minimum value of 'Revenue' is 3000.",
+      "match": true,
+      "status": "PASS"
+    },
+    {
+      "test": "api_endpoints",
+      "endpoint": "/agent/info",
+      "status": "PASS"
+    },
+    {
+      "test": "api_endpoints",
+      "endpoint": "/agent/query-stream",
+      "status": "FAIL",
+      "error": "Status 405"
+    },
+    {
+      "test": "dataset_operations",
+      "operation": "Shape",
+      "status": "PASS",
+      "result": "20 rows, 7 columns"
+    },
+    {
+      "test": "dataset_operations",
+      "operation": "Columns",
+      "status": "PASS",
+      "result": "7"
+    },
+    {
+      "test": "dataset_operations",
+      "operation": "Data types",
+      "status": "PASS",
+      "result": "[dtype('int64'), <StringDtype(storage='python', na_value=nan)>]"
+    },
+    {
+      "test": "dataset_operations",
+      "operation": "Revenue stats",
+      "status": "PASS",
+      "result": "{'mean': np.float64(13095.0), 'std': np.float64(7205.807234081192), 'min': np.int64(3000), 'max': np.int64(25000)}"
+    },
+    {
+      "test": "dataset_operations",
+      "operation": "Units stats",
+      "status": "PASS",
+      "result": "{'total': np.int64(6945), 'mean': np.float64(347.25), 'max': np.int64(600)}"
+    }
+  ]
+}

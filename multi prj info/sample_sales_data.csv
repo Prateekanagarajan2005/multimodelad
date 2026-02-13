@@ -1,0 +1,21 @@
+ProductID,ProductName,Category,Revenue,Units,Quarter,Region
+1,EcoBottle Pro,Drinkware,15000,500,Q1,North
+2,GreenKettle,Drinkware,8500,300,Q1,South
+3,SustainPack,Backpacks,22000,400,Q1,West
+4,EcoBottle Pro,Drinkware,16500,550,Q2,North
+5,GreenKettle,Drinkware,9200,320,Q2,South
+6,SustainPack,Backpacks,24000,450,Q2,West
+7,EcoMug,Drinkware,5000,200,Q1,East
+8,EcoMug,Drinkware,5500,220,Q2,East
+9,LeatherBag,Backpacks,18000,300,Q1,North
+10,LeatherBag,Backpacks,19500,325,Q2,North
+11,WaterFilter,Drinkware,12000,400,Q1,West
+12,WaterFilter,Drinkware,13200,440,Q2,West
+13,CycleShirt,Apparel,3000,100,Q1,South
+14,CycleShirt,Apparel,3500,120,Q2,South
+15,SustainPack,Backpacks,25000,500,Q3,West
+16,EcoBottle Pro,Drinkware,17000,600,Q3,North
+17,LeatherBag,Backpacks,21000,350,Q3,North
+18,WaterFilter,Drinkware,14000,480,Q3,West
+19,EcoMug,Drinkware,6000,240,Q3,East
+20,CycleShirt,Apparel,4000,150,Q3,South
